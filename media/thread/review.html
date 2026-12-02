@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>4ORGE demo review week</title>
+<!-- Two banners: #post (1600x900, for the post) and #header (1500x500, X header). Rendered by review-capture.js at 2x. -->
+<style>
+@font-face{font-family:G;src:url(../../node_modules/geist/dist/fonts/geist-sans/Geist-Regular.woff2);font-weight:400}
+@font-face{font-family:G;src:url(../../node_modules/geist/dist/fonts/geist-sans/Geist-Medium.woff2);font-weight:500}
+@font-face{font-family:G;src:url(../../node_modules/geist/dist/fonts/geist-sans/Geist-SemiBold.woff2);font-weight:600}
+@font-face{font-family:G;src:url(../../node_modules/geist/dist/fonts/geist-sans/Geist-Bold.woff2);font-weight:700}
+@font-face{font-family:M;src:url(../../node_modules/geist/dist/fonts/geist-mono/GeistMono-Medium.woff2);font-weight:500}
+:root{--ink:#14141b;--graphite:#2b2d33;--muted:#5d606a;--line:#e3e3ec;--brand:#3d89e9;--accent:#2a6fcc;--ok:#16924a;--okbg:#e7f6ec}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:G,system-ui,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased;background:#ccc}
+.banner{position:relative;overflow:hidden;background:#f1f1f7;margin-bottom:20px}
+.banner::before{content:"";position:absolute;inset:0;background-image:radial-gradient(#c9c9d6 1.4px,transparent 1.7px);background-size:32px 32px;opacity:.55;-webkit-mask-image:radial-gradient(ellipse 85% 95% at 70% 40%,#000 30%,transparent 80%);mask-image:radial-gradient(ellipse 85% 95% at 70% 40%,#000 30%,transparent 80%)}
+.glow{position:absolute;border-radius:50%;pointer-events:none}
+.banner>*{position:relative}
+.lock{display:flex;align-items:center;gap:12px;font-weight:600;letter-spacing:.06em}
+.lock img{height:1.3em}
+.four{color:var(--graphite)}.orge{color:var(--brand)}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:999px;font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.badge i{width:10px;height:10px;border-radius:50%;background:#5ee09a;box-shadow:0 0 0 4px rgba(94,224,154,.25);display:block}
+h1{font-weight:650;letter-spacing:-.03em;line-height:1.04}
+h1 em{font-style:normal;color:var(--brand)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chip{display:inline-flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:999px;font-weight:500;color:var(--graphite);box-shadow:0 8px 20px -12px rgba(30,40,90,.3)}
+.chip svg{flex:none;stroke:var(--ok);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.win{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(22,22,40,.06),0 40px 80px -30px rgba(22,22,40,.35)}
+.bar{height:34px;background:#fbfbfd;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:7px;padding:0 14px}
+.bar i{width:11px;height:11px;border-radius:50%;background:#e2e2ea;display:block}
+.bar span{margin-left:12px;font-family:M;font-size:13px;color:#8a8d96;background:#f0f0f5;border-radius:7px;padding:3px 11px}
+.win img{display:block;width:100%}
+.url{font-family:M;font-weight:500;border-radius:999px}
+
+/* 16:9 post image */
+#post{width:1600px;height:900px}
+#post .left{position:absolute;left:84px;top:78px;width:700px}
+#post .badge{font-size:17px;padding:10px 18px}
+#post h1{font-size:76px;margin:30px 0 22px}
+#post .lead{font-size:25px;line-height:1.45;color:var(--muted);max-width:640px}
+#post .chips{margin-top:34px;max-width:700px}
+#post .chip{font-size:19px;padding:10px 16px 10px 12px}
+#post .chip svg{width:22px;height:22px}
+#post .cta{position:absolute;left:84px;bottom:70px;display:flex;gap:14px;align-items:center}
+#post .cta .url{font-size:22px;padding:13px 24px}
+#post .shots{position:absolute;left:840px;top:96px;width:860px}
+#post .shots .a{transform:rotate(-1.2deg)}
+#post .shots .b{position:absolute;left:-60px;top:430px;width:640px;transform:rotate(1.4deg)}
+
+/* 3:1 X header (keep text out of the bottom-left corner, where the profile picture sits) */
+#header{width:1500px;height:500px}
+#header .right{position:absolute;right:70px;top:62px;width:760px;text-align:right}
+#header .badge{font-size:14px;padding:8px 15px}
+#header h1{font-size:50px;margin:20px 0 14px}
+#header .lead{font-size:19px;color:var(--muted);line-height:1.45}
+#header .chips{justify-content:flex-end;margin-top:22px}
+#header .chip{font-size:15px;padding:8px 13px 8px 10px}
+#header .chip svg{width:18px;height:18px}
+#header .shot{position:absolute;left:58px;top:56px;width:690px;transform:rotate(-1.5deg)}
+#header .lockpos{position:absolute;right:70px;bottom:30px;font-size:15px;display:flex;gap:14px;align-items:center}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><symbol id="ck" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></symbol></svg>
+
+<section class="banner" id="post">
+  <div class="glow" style="width:1100px;height:1100px;right:-380px;top:-480px;background:radial-gradient(circle,rgba(61,137,233,.22),rgba(61,137,233,0) 65%)"></div>
+  <div class="glow" style="width:900px;height:900px;left:-420px;bottom:-480px;background:radial-gradient(circle,rgba(246,200,220,.5),rgba(246,200,220,0) 65%)"></div>
+  <div class="left">
+    <div class="lock" style="font-size:30px"><img src="../../public/brand/4orge-mark.svg" alt=""><span><span class="four">4</span><span class="orge">ORGE</span></span></div>
+    <div style="margin-top:42px"><span class="badge"><i></i>Demo review week</span></div>
+    <h1>Ready for review.<br><em>Live on QIE Mainnet.</em></h1>
+    <p class="lead">From GitHub to a verified contract on QIE, in one workspace. Your wallet signs. The chain confirms.</p>
+    <div class="chips">
+      <span class="chip"><svg><use href="#ck"/></svg>Source verified on mainnet.qie.digital</span>
+      <span class="chip"><svg><use href="#ck"/></svg>114/114 tests on a real repo</span>
+      <span class="chip"><svg><use href="#ck"/></svg>Receipts checked on-chain</span>
+      <span class="chip"><svg><use href="#ck"/></svg>QIE ID support</span>
+      <span class="chip"><svg><use href="#ck"/></svg>Zero private keys, ever</span>
+    </div>
+  </div>
+  <div class="cta">
+    <span class="url" style="background:var(--ink);color:#fff">4orge.xyz</span>
+    <span class="url" style="background:#fff;border:1px solid var(--line)">github.com/TeevincsCrypt/4orge</span>
+  </div>
+  <div class="shots">
+    <div class="win a"><div class="bar"><i></i><i></i><i></i><span>4orge.xyz · deploying AtlasGovernor to QIE Mainnet</span></div><img src="review-mainnet.png" alt=""></div>
+    <div class="win b"><div class="bar"><i></i><i></i><i></i><span>Deployment · QIE Mainnet</span></div><img src="../../docs/screenshots/qie-mainnet-deployment.png" alt=""></div>
+  </div>
+</section>
+
+<section class="banner" id="header">
+  <div class="glow" style="width:900px;height:900px;right:-300px;top:-520px;background:radial-gradient(circle,rgba(61,137,233,.24),rgba(61,137,233,0) 65%)"></div>
+  <div class="glow" style="width:700px;height:700px;left:-260px;bottom:-460px;background:radial-gradient(circle,rgba(246,200,220,.5),rgba(246,200,220,0) 65%)"></div>
+  <div class="shot"><div class="win"><div class="bar"><i></i><i></i><i></i><span>4orge.xyz · QIE Mainnet</span></div><img src="review-mainnet.png" alt=""></div></div>
+  <div class="right">
+    <span class="badge"><i></i>Demo review week</span>
+    <h1>Ship to QIE, <em>verified.</em></h1>
+    <p class="lead">Import · compile · test · review · sign · verify, in one workspace.</p>
+    <div class="chips">
+      <span class="chip"><svg><use href="#ck"/></svg>Live on QIE Mainnet</span>
+      <span class="chip"><svg><use href="#ck"/></svg>Source verified</span>
+      <span class="chip"><svg><use href="#ck"/></svg>QIE ID</span>
+    </div>
+  </div>
+  <div class="lockpos"><span class="url" style="background:var(--ink);color:#fff;padding:8px 16px;font-size:16px">4orge.xyz</span><div class="lock" style="font-size:20px"><img src="../../public/brand/4orge-mark.svg" alt=""><span><span class="four">4</span><span class="orge">ORGE</span></span></div></div>
+</section>
+</body>
+</html>
